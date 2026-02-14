@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Goyim Certificate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body {
+      background: #f4f1e8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 32px;
+      text-align: center;
+    }
+
+    p.subtitle {
+      margin-bottom: 30px;
+      color: #555;
+      text-align: center;
+    }
+
+    .generator {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: black;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #333;
+    }
+
+    .certificate {
+      display: none;
+      background: white;
+      padding: 40px;
+      border: 8px double #000;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .certificate h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    .certificate p {
+      font-size: 18px;
+      margin: 15px 0;
+    }
+
+    .print-btn {
+      margin-top: 20px;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 13px;
+      color: #777;
+      text-align: center;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+
+      .certificate, .certificate * {
+        visibility: visible;
+      }
+
+      .certificate {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Goyim Certificate</h1>
+  <p class="subtitle">Generate your official certificate below</p>
+
+  <div class="generator">
+    <input type="text" id="nameInput" placeholder="Enter your full name">
+    <button onclick="generateCertificate()">Generate Certificate</button>
+  </div>
+
+  <div class="certificate" id="certificate">
+    <h2>Certificate of Recognition</h2>
+    <p>This certifies that</p>
+    <p><strong id="certName"></strong></p>
+    <p>has been officially recognized and documented.</p>
+    <p>Date: <span id="date"></span></p>
+
+    <button class="print-btn" onclick="window.print()">Print Certificate</button>
+  </div>
+
+  <footer>
+    This website is for entertainment purposes only.
+  </footer>
+
+  <script>
+    function generateCertificate() {
+      const name = document.getElementById("nameInput").value.trim();
+      if (name === "") {
+        alert("Please enter a name.");
+        return;
+      }
+
+      document.getElementById("certName").textContent = name;
+      document.getElementById("date").textContent = new Date().toLocaleDateString();
+      document.getElementById("certificate").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
